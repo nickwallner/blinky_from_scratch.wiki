@@ -1,4 +1,4 @@
-# System Startup
+## Introduction
 
 Before we start writing code for our embedded project (such as blinking an LED or controlling a motor),
 we need to initialize our system so that it is in the proper state to start executing our project code.
