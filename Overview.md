@@ -112,3 +112,30 @@ I also recommend you install Okular, or a similar pdf viewer. When we start prog
 constantly using the **user reference manual** for our mcu. Reference manuals tend to be *very* long,
 usually over 1,000 pages. Having a pdf viewer like Okular makes viewing these pdfs easy, since it allows you
 to view by sections, rather than having to scroll through 500 pages to get to the section you want.
+
+## Finding Datasheets and Reference Manuals
+
+I've mentioned that we will be constantly relying on the reference manual for our mcu. Its like the
+bible, but for embedded developers! Its important to understand that **datasheets** and **reference manuals**
+are different:
+
+Datasheet:
+- Provides *specific* details about a mcu (flash size, memory size, cpu speed, etc)
+- Lists all the features of the mcu
+- Lists available packages for that mcu
+
+Reference Manual:
+- Typically applies to a whole line of mcus, not just individual ones (like the datasheet)
+- Goes into detail about *literally everything* the mcu is capable of
+
+We will mainly rely on the reference manual while programming. Finding datasheets and reference manuals
+is pretty easy by just looking up the processor model in your favorite browser. Below are the three
+documents that you'll need, assuming you bought a NUCLEO-F446RE board like me:
+
+- [Datasheet](https://www.st.com/resource/en/datasheet/stm32f446re.pdf)
+- [Reference Manual](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- [NUCLEO-F446RE User Manual](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf)
+
+If you purchased a board with a different mcu, you'll need to do some searching yourself to find
+the correct datasheet and reference manual. The user manual for the NUCLEO board will likely be the same;
+the one I linked is for all NUCLEO-F boards as well as some NUCLEO-L boards.
