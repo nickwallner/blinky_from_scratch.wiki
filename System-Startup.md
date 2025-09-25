@@ -2,28 +2,11 @@
 
 Before we start writing code for our embedded project (such as blinking an LED or controlling a motor),
 we need to initialize our system so that it is in the proper state to start executing our project code.
-Fortunately for us, the startup sequence for our MCU follows an unambiguous series of steps defined
-by both the ARM Cortex core design and ST peripheral integration. The basic steps are:
+Fortunately for us, the startup sequence follows a fairly simple pattern:
 
-1. Power-up Reset or System Reset
-   - CPU and peripherals are reset to their default state
-   - All clock sources are disabled except for the High-Speed Internal (HSI) RC oscillator
-   - The CPU begins execution from the **vector table** stored in flash memory
-
-2. The Vector Table
-   - The ARM Cortex core design defines 16 standard vectors, these are the first 16 vectors in the vector table
-   - The first vector is the initial main stack pointer (MSP), the CPU initially sets the stack pointer (SP) to the MSP
-   - The second vector is the **reset vector**, which is the address of the very first code to be executed after a reset,
-     the CPU sets the program counter (PC) to the reset vector, and execution jumps there
-
-3. The Reset Handler
-   - The reset handler is the startup code for our microcontoller
-   - It usually does the following:
-     - sets the stack pointer
-     - copies program data (the .data section) from flash to RAM (we'll get into the .data section more later)
-     - memsets the .bss section to zero (we'll also get into the .bss section later)
-     - calls system initialization functions (if any)
-     - and finally, calls main()
+1. Copy program data from flash memory to SRAM and zero-initialize bss section
+2. Call any peripheral initialization functions we may have
+3. Call main()
 
 Let's go ahead and look at how we write code to start up our microcontroller!
 
@@ -31,17 +14,17 @@ Let's go ahead and look at how we write code to start up our microcontroller!
 
 The very first thing we need to understand is our vector table. A vector table is simply an array of 32-bit
 addresses that point to different things. The vast majority of those addresses point to interrupt handlers, which
-are functions designed to handle different kinds of interrupts during code execution.
+are functions designed to handle different kinds of interrupts that can occur during code execution.
 
-As mentioned above, the ARM Cortex design specifies 16 standard vectors which are placed in the vector table
+The ARM Cortex-M design specifies 16 standard vectors which are placed in the vector table
 first. Then, the ST peripheral integration specifies additional vectors, placed after the 16 cortex vectors.
-Reading the datasheet for the STM32F446xC/E, we find that ST integrates 91 additional vectors into our MCU.
+Reading our reference manual, we find that ST integrates 91 additional vectors into our MCU.
 These vectors are placed in the vector table after the 16 cortex vectors. Below is a list of the 16 cortex vectors.
 Note that these vectors are in a specific order, and that order *cannot be changed!* The same applies to the ST
 peripheral vectors.
 
 1. _estack (initial stack pointer)
-2. Reset_Handler
+2. Reset_Handler (startup code)
 3. NMI_Handler (non-maskable interrupt)
 4. HardFault_Handler (all class of faults)
 5. MemManage_Handler (memory management)
@@ -58,7 +41,7 @@ peripheral vectors.
 16. SysTick_Handler (system tick timer)
 
 I won't include a list of the 91 ST vectors because that would take up a lot of space (and you can go see
-each vector for yourself in the STM32F446xx user reference manual on page 236).
+each vector for yourself in the reference manual on page 236).
 
 ## Writing our Vector Table
 
@@ -74,7 +57,7 @@ This C statement can be translated to: "define an array of 16 + 91 pointers to f
 take no arguments (void) and return nothing (void)". This is our vector table. Unfortunately, this
 vector table currently has one fatal flaw: we don't know where it will be placed in memory. We know
 that the vector table MUST be the very first thing in our flash memory. So how can we ensure our array
-is placed into flash memory first? We can use a GNU-specific feature called an attribute:
+is placed into flash memory first? We can use a GNU-specific keyword called an attribute:
 
 ```c
 __attribute__((section(".vectortable"))) void (* const vector_table[16 + 91])(void);
