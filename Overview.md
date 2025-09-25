@@ -125,17 +125,21 @@ Datasheet:
 - Lists available packages for that mcu
 
 Reference Manual:
-- Typically applies to a whole line of mcus, not just individual ones (like the datasheet)
-- Goes into detail about *literally everything* the mcu is capable of
+- Typically applies to a whole series of mcus, not just individual ones
+- Goes into detail about *literally everything* the mcu can do, and explains how to do it
 
 We will mainly rely on the reference manual while programming. Finding datasheets and reference manuals
-is pretty easy by just looking up the processor model in your favorite browser. Below are the three
+is pretty easy by just looking up the processor model in your favorite browser. Below are the
 documents that you'll need, assuming you bought a NUCLEO-F446RE board like me:
 
 - [Datasheet](https://www.st.com/resource/en/datasheet/stm32f446re.pdf)
 - [Reference Manual](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+- [ARMv7-M Architecture Reference Manual](https://developer.arm.com/documentation/ddi0403/latest/)
 - [NUCLEO-F446RE User Manual](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf)
 
 If you purchased a board with a different mcu, you'll need to do some searching yourself to find
-the correct datasheet and reference manual. The user manual for the NUCLEO board will likely be the same;
+the correct datasheet and reference manual. However, the user manual for the NUCLEO board itself will likely be the same;
 the one I linked is for all NUCLEO-F boards as well as some NUCLEO-L boards.
+
+> Note: from here on out, when I refer to "the datasheet" or "the reference manual", I am referring to the
+> datasheet/reference manual for the STM32F446RE
