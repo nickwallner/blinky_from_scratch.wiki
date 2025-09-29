@@ -390,7 +390,7 @@ any standard startup files or libraries.
 Now we have a complete firmware file! Let's examine the sections of our file:
 
 ```sh
-$ arm-non-eabi-objdump -h firmware.elf
+$ arm-none-eabi-objdump -h firmware.elf
 
 Sections:
 Idx Name          Size      VMA       LMA       File off  Algn
